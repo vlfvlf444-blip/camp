@@ -247,6 +247,14 @@
     letter-spacing:.03em;
   }
 
+  .grade-fixed{
+    text-align:center;
+    font-size:13px;
+    color:var(--navy-deep);
+    margin-bottom:18px;
+  }
+  .grade-fixed b{color:var(--gold); font-weight:900;}
+
   .field-row{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;}
   .field{margin-bottom:14px;}
   .field label{
@@ -256,7 +264,7 @@
     color:var(--navy);
     margin-bottom:6px;
   }
-  .field input[type=text], .field input[type=number]{
+  .field input[type=text], .field input[type=number], .field select{
     width:100%;
     border:1px solid #CBC3B2;
     background:#FCFBF8;
@@ -266,8 +274,19 @@
     color:var(--ink);
     border-radius:var(--radius);
     transition:border-color .15s, box-shadow .15s;
+    appearance:none;
+    -webkit-appearance:none;
   }
-  .field input:focus{
+  .field select{
+    background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath fill='%236B6255' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:right 12px center;
+    background-size:11px 7px;
+    padding-right:32px;
+    cursor:pointer;
+  }
+  .field select:invalid{color:#B3AA9A;}
+  .field input:focus, .field select:focus{
     outline:none;
     border-color:var(--navy);
     box-shadow:0 0 0 3px rgba(27,58,92,0.12);
@@ -439,10 +458,18 @@
     <p class="form-sub">학생과 학부모님께서 함께 의논하신 뒤, 보호자님께서 직접 입력해 주세요.</p>
     <span class="deadline-chip">제출 마감 · 8월 26일(수)</span>
 
+    <div class="grade-fixed">대상 학년 · <b>3학년</b></div>
+
     <div class="field-row">
       <div class="field">
-        <label for="grade">학년 / 반</label>
-        <input type="text" id="grade" placeholder="예: 3학년 4반" required>
+        <label for="classNum">반</label>
+        <select id="classNum" required>
+          <option value="" disabled selected>반을 선택하세요</option>
+          <option value="1반">1반</option>
+          <option value="2반">2반</option>
+          <option value="3반">3반</option>
+          <option value="4반">4반</option>
+        </select>
       </div>
       <div class="field">
         <label for="number">번호</label>
@@ -514,7 +541,7 @@
     }
 
     const payload = {
-      grade: document.getElementById('grade').value.trim(),
+      grade: '3학년 ' + document.getElementById('classNum').value,
       number: document.getElementById('number').value.trim(),
       studentName: document.getElementById('studentName').value.trim(),
       parentName: document.getElementById('parentName').value.trim(),
